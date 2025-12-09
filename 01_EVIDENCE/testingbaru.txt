@@ -1,0 +1,143 @@
+┌──(Persephone㉿zl0nm)-[~]
+└─$ enum4linux-ng -A 103.94.188.37
+ENUM4LINUX - next generation (v1.3.7)
+
+ ==========================
+|    Target Information    |
+ ==========================
+[*] Target ........... 103.94.188.37
+[*] Username ......... ''
+[*] Random Username .. 'tetwnyph'
+[*] Password ......... ''
+[*] Timeout .......... 5 second(s)
+
+ ======================================
+|    Listener Scan on 103.94.188.37    |
+ ======================================
+[*] Checking LDAP
+[-] Could not connect to LDAP on 389/tcp: connection refused
+[*] Checking LDAPS
+[-] Could not connect to LDAPS on 636/tcp: connection refused
+[*] Checking SMB
+[+] SMB is accessible on 445/tcp
+[*] Checking SMB over NetBIOS
+[+] SMB over NetBIOS is accessible on 139/tcp
+
+ ============================================================
+|    NetBIOS Names and Workgroup/Domain for 103.94.188.37    |
+ ============================================================
+[-] Could not get NetBIOS names information via 'nmblookup': timed out
+
+ ==========================================
+|    SMB Dialect Check on 103.94.188.37    |
+ ==========================================
+[*] Trying on 445/tcp
+[-] No supported dialects found
+[*] Trying on 139/tcp
+[-] No supported dialects found
+
+ ============================================================
+|    Domain Information via SMB session for 103.94.188.37    |
+ ============================================================
+[*] Enumerating via unauthenticated SMB session on 445/tcp
+[-] SMB connection error on port 445/tcp: session failed
+[*] Enumerating via unauthenticated SMB session on 139/tcp
+[-] SMB connection error on port 139/tcp: session failed
+
+ ==========================================
+|    RPC Session Check on 103.94.188.37    |
+ ==========================================
+[*] Check for anonymous access (null session)
+[-] Could not establish null session: timed out
+[*] Check for guest access
+[-] Could not establish guest session: timed out
+[-] Sessions failed, neither null nor user sessions were possible
+
+ ================================================
+|    OS Information via RPC for 103.94.188.37    |
+ ================================================
+[*] Enumerating via unauthenticated SMB session on 445/tcp
+[-] SMB connection error on port 445/tcp: session failed
+[*] Enumerating via unauthenticated SMB session on 139/tcp
+[-] SMB connection error on port 139/tcp: session failed
+[*] Enumerating via 'srvinfo'
+[-] Skipping 'srvinfo' run, not possible with provided credentials
+
+[!] Aborting remainder of tests since sessions failed, rerun with valid credentials
+
+Completed after 95.49 seconds
+
+┌──(Persephone㉿zl0nm)-[~]
+└─$ nmap --script smb-protocols -p 139,445 103.94.188.37
+Starting Nmap 7.95 ( https://nmap.org ) at 2025-12-08 20:05 +07
+Nmap scan report for 103.94.188.37
+Host is up (0.0097s latency).
+
+PORT    STATE SERVICE
+139/tcp open  netbios-ssn
+445/tcp open  microsoft-ds
+
+Nmap done: 1 IP address (1 host up) scanned in 22.22 seconds
+
+curl -i http://103.94.188.37:35000/
+HTTP/1.1 404 NOT FOUND
+Server: gunicorn
+Date: Mon, 08 Dec 2025 13:34:15 GMT
+Connection: close
+Content-Type: text/html; charset=utf-8
+Content-Length: 207
+
+<!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+
+whatweb http://103.94.188.37:35000/
+http://103.94.188.37:35000/ [404 Not Found] HTML5, HTTPServer[gunicorn], IP[103.94.188.37], Title[404 Not Found]
+
+gobuster dir \
+  -u http://103.94.188.37:35000/ \
+  -w /usr/share/wordlists/dirb/common.txt \
+  -t 20 \
+  -o gobuster_35000_common.txt
+===============================================================
+Gobuster v3.8
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://103.94.188.37:35000/
+[+] Method:                  GET
+[+] Threads:                 20
+[+] Wordlist:                /usr/share/wordlists/dirb/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.8
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+Progress: 4613 / 4613 (100.00%)
+===============================================================
+Finished
+===============================================================
+
+ssh -v user_dummy@103.94.188.37
+debug1: OpenSSH_10.0p2 Debian-8, OpenSSL 3.5.2 5 Aug 2025
+debug1: Reading configuration data /etc/ssh/ssh_config
+debug1: Reading configuration data /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf
+debug1: /etc/ssh/ssh_config line 21: Applying options for *
+debug1: Connecting to 103.94.188.37 [103.94.188.37] port 22.
+debug1: Connection established.
+debug1: identity file /home/Persephone/.ssh/id_rsa type -1
+debug1: identity file /home/Persephone/.ssh/id_rsa-cert type -1
+debug1: identity file /home/Persephone/.ssh/id_ecdsa type -1
+debug1: identity file /home/Persephone/.ssh/id_ecdsa-cert type -1
+debug1: identity file /home/Persephone/.ssh/id_ecdsa_sk type -1
+debug1: identity file /home/Persephone/.ssh/id_ecdsa_sk-cert type -1
+debug1: identity file /home/Persephone/.ssh/id_ed25519 type -1
+debug1: identity file /home/Persephone/.ssh/id_ed25519-cert type -1
+debug1: identity file /home/Persephone/.ssh/id_ed25519_sk type -1
+debug1: identity file /home/Persephone/.ssh/id_ed25519_sk-cert type -1
+debug1: identity file /home/Persephone/.ssh/id_xmss type -1
+debug1: identity file /home/Persephone/.ssh/id_xmss-cert type -1
+debug1: Local version string SSH-2.0-OpenSSH_10.0p2 Debian-8
+^C

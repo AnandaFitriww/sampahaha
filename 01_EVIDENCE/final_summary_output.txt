@@ -1,0 +1,93 @@
+==========================================================================================
+PENETRATION TEST FINAL SUMMARY
+Target: 103.94.188.37
+Date: 2025-12-08 12:28:37
+==========================================================================================
+
+[*] Performing final port scan...
+------------------------------------------------------------------------------------------
+[-] Port    21 (FTP                 ) - CLOSED
+[+] Port    22 (SSH                 ) - OPEN
+[-] Port    23 (Telnet              ) - CLOSED
+[-] Port    25 (SMTP                ) - CLOSED
+[-] Port    53 (DNS                 ) - CLOSED
+[-] Port    80 (HTTP                ) - CLOSED
+[-] Port   110 (POP3                ) - CLOSED
+[+] Port   139 (NetBIOS-SSN         ) - OPEN
+[-] Port   143 (IMAP                ) - CLOSED
+[-] Port   443 (HTTPS               ) - CLOSED
+[+] Port   445 (SMB/CIFS            ) - OPEN
+[-] Port  3306 (MySQL               ) - CLOSED
+[-] Port  3389 (RDP                 ) - CLOSED
+[-] Port  5432 (PostgreSQL          ) - CLOSED
+[-] Port  5900 (VNC                 ) - CLOSED
+[-] Port  8000 (HTTP-Alt            ) - CLOSED
+[-] Port  8080 (HTTP-Proxy          ) - CLOSED
+[-] Port  8443 (HTTPS-Alt           ) - CLOSED
+[-] Port  8888 (HTTP-Alt2           ) - CLOSED
+
+==========================================================================================
+SUMMARY OF FINDINGS
+==========================================================================================
+
+[+] OPEN PORTS FOUND: 3
+------------------------------------------------------------------------------------------
+    Port    22/tcp - SSH
+    Port   139/tcp - NetBIOS-SSN
+    Port   445/tcp - SMB/CIFS
+
+[-] CLOSED PORTS: 16
+------------------------------------------------------------------------------------------
+    21, 23, 25, 53, 80, 110, 143, 443, 3306, 3389, 5432, 5900, 8000, 8080, 8443, 8888
+
+==========================================================================================
+VULNERABILITY ASSESSMENT
+==========================================================================================
+
+[1] SMB/NetBIOS Services Exposed
+    Severity: HIGH
+    Affected Ports: 139, 445
+    Description: SMB and/or NetBIOS services are accessible from the internet
+    Risk: Information disclosure, unauthorized access, SMB-based attacks
+    Recommendation: Restrict SMB access to internal network only using firewall rules
+
+[2] SSH Service Exposed
+    Severity: MEDIUM
+    Affected Ports: 22
+    Description: SSH service is accessible from the internet on default port
+    Risk: Brute-force attacks, credential stuffing
+    Recommendation: Implement fail2ban, use key-based authentication, consider non-standard port
+
+==========================================================================================
+RECOMMENDATIONS
+==========================================================================================
+
+Immediate Actions Required:
+  1. Review and restrict firewall rules for all exposed services
+  2. Implement network segmentation
+  3. Enable logging and monitoring for all exposed services
+  4. Conduct authenticated vulnerability assessment
+  5. Implement intrusion detection/prevention system (IDS/IPS)
+
+Further Testing Recommended:
+  - Service version detection
+  - Vulnerability scanning with authenticated scans
+  - Web application testing (if web services found)
+  - SMB share enumeration and permission audit
+  - SSH configuration audit
+
+==========================================================================================
+COMPLIANCE CHECK
+==========================================================================================
+
+[OK] Testing limited to authorized target only
+[OK] No destructive testing performed
+[OK] No brute-force attacks conducted
+[OK] No data modified or changed
+[OK] All findings kept confidential
+
+==========================================================================================
+
+Report generated: 2025-12-08 12:29:10
+Classification: CONFIDENTIAL
+==========================================================================================

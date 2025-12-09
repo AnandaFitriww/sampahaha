@@ -1,0 +1,28 @@
+┌──(Persephone㉿zl0nm)-[~]
+└─$ smbclient -L //103.94.188.37/ -N
+Protocol negotiation (with timeout 20000 ms) timed out against server 103.94.188.37
+
+┌──(Persephone㉿zl0nm)-[~]
+└─$ nmap --script smb-protocols -p 139,445 103.94.188.37
+Starting Nmap 7.95 ( https://nmap.org ) at 2025-12-08 08:05 +07
+Nmap scan report for 103.94.188.37
+Host is up (0.0037s latency).
+
+PORT    STATE SERVICE
+139/tcp open  netbios-ssn
+445/tcp open  microsoft-ds
+
+Nmap done: 1 IP address (1 host up) scanned in 22.62 second
+
+┌──(Persephone㉿zl0nm)-[~]
+└─$ nmap -sV -p 139,445 --script=smb-enum-shares,smb-enum-users,smb-os-discovery 103.94.188.37
+Starting Nmap 7.95 ( https://nmap.org ) at 2025-12-08 08:06 +07
+Nmap scan report for 103.94.188.37
+Host is up (0.011s latency).
+
+PORT    STATE SERVICE       VERSION
+139/tcp open  netbios-ssn?
+445/tcp open  microsoft-ds?
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 147.49 seconds

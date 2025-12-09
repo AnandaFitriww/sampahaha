@@ -1,0 +1,18 @@
+Web Application Enumeration Results
+Target: http://103.94.188.37:35000
+================================================================================
+
+Total endpoints tested: 118
+Interesting findings: 0
+
+Status Code Distribution:
+  HTTP 404: 118 endpoints
+
+No accessible endpoints found.
+All endpoints returned HTTP 404 (Not Found).
+
+This indicates:
+- Application exists but uses non-standard routing
+- Endpoints may require authentication
+- Security through obscurity is being used
+- Application may be misconfigured

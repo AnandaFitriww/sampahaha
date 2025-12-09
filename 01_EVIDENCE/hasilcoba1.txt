@@ -1,0 +1,146 @@
+┌──(Persephone㉿zl0nm)-[~]
+└─$ rustscan -a 103.94.188.37
+.----. .-. .-. .----..---.  .----. .---.   .--.  .-. .-.
+| {}  }| { } |{ {__ {_   _}{ {__  /  ___} / {} \ |  `| |
+| .-. \| {_} |.-._} } | |  .-._} }\     }/  /\  \| |\  |
+`-' `-'`-----'`----'  `-'  `----'  `---' `-'  `-'`-' `-'
+The Modern Day Port Scanner.
+________________________________________
+: http://discord.skerritt.blog         :
+: https://github.com/RustScan/RustScan :
+ --------------------------------------
+TreadStone was here 🚀
+
+[~] The config file is expected to be at "/home/Persephone/.rustscan.toml"
+[~] File limit higher than batch size. Can increase speed by increasing batch size '-b 10140'.
+Open 103.94.188.37:22
+Open 103.94.188.37:139
+Open 103.94.188.37:445
+Open 103.94.188.37:35000
+[~] Starting Script(s)
+[~] Starting Nmap 7.95 ( https://nmap.org ) at 2025-12-08 04:58 +07
+Initiating Ping Scan at 04:58
+Scanning 103.94.188.37 [4 ports]
+Completed Ping Scan at 04:58, 0.79s elapsed (1 total hosts)
+Initiating Parallel DNS resolution of 1 host. at 04:58
+Completed Parallel DNS resolution of 1 host. at 04:58, 0.77s elapsed
+DNS resolution of 1 IPs took 0.77s. Mode: Async [#: 1, OK: 0, NX: 1, DR: 0, SF: 0, TR: 1, CN: 0]
+Initiating SYN Stealth Scan at 04:58
+Scanning 103.94.188.37 [4 ports]
+Completed SYN Stealth Scan at 04:58, 8.71s elapsed (4 total ports)
+Nmap scan report for 103.94.188.37
+Host is up, received echo-reply ttl 61 (0.77s latency).
+Scanned at 2025-12-08 04:58:48 +07 for 8s
+
+PORT      STATE    SERVICE      REASON
+22/tcp    filtered ssh          no-response
+139/tcp   filtered netbios-ssn  no-response
+445/tcp   filtered microsoft-ds no-response
+35000/tcp filtered heathview    no-response
+
+Read data files from: /usr/share/nmap
+Nmap done: 1 IP address (1 host up) scanned in 10.36 seconds
+           Raw packets sent: 12 (504B) | Rcvd: 1174 (46.960KB)
+
+
+┌──(Persephone㉿zl0nm)-[~]
+└─$ nmap -sS -sV -O 103.94.188.37
+Starting Nmap 7.95 ( https://nmap.org ) at 2025-12-08 05:00 +07
+Stats: 0:00:36 elapsed; 0 hosts completed (1 up), 1 undergoing Service Scan
+Service scan Timing: About 0.00% done
+Stats: 0:00:41 elapsed; 0 hosts completed (1 up), 1 undergoing Service Scan
+Service scan Timing: About 0.00% done
+Stats: 0:01:00 elapsed; 0 hosts completed (1 up), 1 undergoing Service Scan
+Service scan Timing: About 33.33% done; ETC: 05:02 (0:01:50 remaining)
+Stats: 0:02:04 elapsed; 0 hosts completed (1 up), 1 undergoing Service Scan
+Service scan Timing: About 66.67% done; ETC: 05:03 (0:01:00 remaining)
+Nmap scan report for 103.94.188.37
+Host is up (0.057s latency).
+Not shown: 995 closed tcp ports (reset)
+PORT    STATE    SERVICE       VERSION
+22/tcp  open     ssh           OpenSSH 8.9p1 Ubuntu 3ubuntu0.13 (Ubuntu Linux; protocol 2.0)
+53/tcp  filtered domain
+139/tcp open     netbios-ssn?
+445/tcp open     microsoft-ds?
+515/tcp filtered printer
+No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+TCP/IP fingerprint:
+OS:SCAN(V=7.95%E=4%D=12/8%OT=22%CT=1%CU=36552%PV=N%DS=4%DC=I%G=Y%TM=6935F97
+OS:7%P=x86_64-pc-linux-gnu)SEQ(SP=103%GCD=1%ISR=10C%TI=Z%II=I%TS=A)SEQ(SP=1
+OS:05%GCD=1%ISR=10B%TI=Z%II=I%TS=A)SEQ(SP=107%GCD=1%ISR=108%TI=Z%II=I%TS=A)
+OS:SEQ(SP=108%GCD=1%ISR=10A%TI=Z%TS=A)SEQ(SP=FE%GCD=1%ISR=108%TI=Z%II=I%TS=
+OS:A)OPS(O1=M569ST11NW7%O2=M569ST11NW7%O3=M569NNT11NW7%O4=M569ST11NW7%O5=M5
+OS:69ST11NW7%O6=M569ST11)WIN(W1=FE88%W2=FE88%W3=FE88%W4=FE88%W5=FE88%W6=FE8
+OS:8)ECN(R=Y%DF=Y%T=40%W=FAF0%O=M569NNSNW7%CC=Y%Q=)T1(R=Y%DF=Y%T=40%S=O%A=S
+OS:+%F=AS%RD=0%Q=)T2(R=N)T3(R=N)T4(R=N)T5(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O
+OS:=%RD=0%Q=)T6(R=N)T7(R=N)U1(R=Y%DF=N%T=40%IPL=164%UN=0%RIPL=G%RID=G%RIPCK
+OS:=G%RUCK=C2A0%RUD=G)U1(R=Y%DF=N%T=40%IPL=164%UN=0%RIPL=G%RID=G%RIPCK=G%RU
+OS:CK=C2BA%RUD=G)U1(R=Y%DF=N%T=40%IPL=164%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=C2
+OS:C4%RUD=G)U1(R=Y%DF=N%T=40%IPL=164%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=C2DE%RU
+OS:D=G)U1(R=Y%DF=N%T=40%IPL=164%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=C2EA%RUD=G)I
+OS:E(R=Y%DFI=N%T=40%CD=S)
+
+Network Distance: 4 hops
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 145.37 seconds
+
+┌──(Persephone㉿zl0nm)-[~]
+└─$ nmap -sC -sV -p 35000 103.94.188.37
+Starting Nmap 7.95 ( https://nmap.org ) at 2025-12-08 05:44 +07
+Nmap scan report for 103.94.188.37
+Host is up (0.055s latency).
+
+PORT      STATE SERVICE VERSION
+35000/tcp open  http    Gunicorn
+|_http-server-header: gunicorn
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 18.80 seconds
+
+┌──(Persephone㉿zl0nm)-[~]
+└─$ nmap --script smb-enum-shares,smb-os-discovery,smb-enum-users -p 139,445 103.94.188.37
+Starting Nmap 7.95 ( https://nmap.org ) at 2025-12-08 06:44 +07
+Nmap scan report for 103.94.188.37
+Host is up (0.072s latency).
+
+PORT    STATE SERVICE
+139/tcp open  netbios-ssn
+445/tcp open  microsoft-ds
+
+Nmap done: 1 IP address (1 host up) scanned in 34.25 seconds
+
+┌──(Persephone㉿zl0nm)-[~]
+└─$ nmap -sS -sC -sV -O -p 22,53,139,445,515,35000 103.94.188.37
+Starting Nmap 7.95 ( https://nmap.org ) at 2025-12-08 07:19 +07
+Stats: 0:01:25 elapsed; 0 hosts completed (1 up), 1 undergoing Service Scan
+Service scan Timing: About 50.00% done; ETC: 07:22 (0:01:24 remaining)
+Stats: 0:02:18 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 95.58% done; ETC: 07:21 (0:00:01 remaining)
+Stats: 0:02:45 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 98.23% done; ETC: 07:22 (0:00:01 remaining)
+Stats: 0:05:00 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 99.82% done; ETC: 07:24 (0:00:00 remaining)
+Nmap scan report for 103.94.188.37
+Host is up (0.088s latency).
+
+PORT      STATE    SERVICE       VERSION
+22/tcp    open     ssh           OpenSSH 8.9p1 Ubuntu 3ubuntu0.13 (Ubuntu Linux; protocol 2.0)
+53/tcp    filtered domain
+139/tcp   open     netbios-ssn?
+445/tcp   open     microsoft-ds?
+515/tcp   filtered printer
+35000/tcp open     http          Gunicorn
+|_http-server-header: gunicorn
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Aggressive OS guesses: Linux 4.19 - 5.15 (98%), Linux 4.15 - 5.19 (96%), Linux 5.0 - 5.14 (94%), MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3) (94%), Linux 4.15 (94%), IPFire 2.27 (Linux 5.15 - 6.1) (93%), Linux 5.4 (93%), Linux 3.2 - 4.14 (92%), Linux 2.6.32 - 3.10 (91%), Linux 2.6.32 - 3.13 (90%)
+No exact OS matches for host (test conditions non-ideal).
+Network Distance: 4 hops
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Host script results:
+|_smb2-time: Protocol negotiation failed (SMB2)
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 343.88 seconds

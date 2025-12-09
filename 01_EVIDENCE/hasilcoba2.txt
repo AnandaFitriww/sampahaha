@@ -1,0 +1,124 @@
+┌──(Persephone㉿zl0nm)-[~]
+└─$ ffuf -u http://103.94.188.37:35000/FUZZ \
+  -w /usr/share/wordlists/dirb/common.txt \
+  -mc 200,301,302 \
+  -t 20
+
+        /'___\  /'___\           /'___\
+       /\ \__/ /\ \__/  __  __  /\ \__/
+       \ \ ,__\\ \ ,__\/\ \/\ \ \ \ ,__\
+        \ \ \_/ \ \ \_/\ \ \_\ \ \ \ \_/
+         \ \_\   \ \_\  \ \____/  \ \_\
+          \/_/    \/_/   \/___/    \/_/
+
+       v2.1.0-dev
+________________________________________________
+
+ :: Method           : GET
+ :: URL              : http://103.94.188.37:35000/FUZZ
+ :: Wordlist         : FUZZ: /usr/share/wordlists/dirb/common.txt
+ :: Follow redirects : false
+ :: Calibration      : false
+ :: Timeout          : 10
+ :: Threads          : 20
+ :: Matcher          : Response status: 200,301,302
+________________________________________________
+
+:: Progress: [4614/4614] :: Job [1/1] :: 4 req/sec :: Duration: [0:06:20] :: Errors: 4614 ::
+
+┌──(Persephone㉿zl0nm)-[~]
+└─$ gobuster dir -u http://103.94.188.37:35000 -w /usr/share/wordlists/dirb/common.txt -t 10
+===============================================================
+Gobuster v3.8
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://103.94.188.37:35000
+[+] Method:                  GET
+[+] Threads:                 10
+[+] Wordlist:                /usr/share/wordlists/dirb/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.8
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+Progress: 1310 / 4613 (28.40%)[ERROR] error on word bdata: timeout occurred during the request
+Progress: 4613 / 4613 (100.00%)
+===============================================================
+Finished
+===============================================================
+
+┌──(Persephone㉿zl0nm)-[~]
+└─$ gobuster dir -u http://103.94.188.37:35000/ \
+  -w /usr/share/wordlists/dirb/common.txt \
+  -t 20 \
+  -x php,html,txt,py
+===============================================================
+Gobuster v3.8
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://103.94.188.37:35000/
+[+] Method:                  GET
+[+] Threads:                 20
+[+] Wordlist:                /usr/share/wordlists/dirb/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.8
+[+] Extensions:              txt,py,php,html
+[+] Timeout:                 10s
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+Progress: 23065 / 23065 (100.00%)
+===============================================================
+Finished
+===============================================================
+
+curl -i http://103.94.188.37:35000/
+HTTP/1.1 404 NOT FOUND
+Server: gunicorn
+Date: Sun, 07 Dec 2025 23:59:21 GMT
+Connection: close
+Content-Type: text/html; charset=utf-8
+Content-Length: 207
+
+<!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+
+
+whatweb http://103.94.188.37:35000/
+http://103.94.188.37:35000/ [404 Not Found] HTML5, HTTPServer[gunicorn], IP[103.94.188.37], Title[404 Not Found]
+Meaning:
+•  Status: 404 Not Found – the root path / doesn’t exist or is not served.
+•  Tech stack detected:
+◦  HTML5 – page content is HTML5.
+◦  HTTPServer[gunicorn] – the app is running behind Gunicorn (Python WSGI server), so likely a Python web app (e.g., Flask/Django/FastAPI).
+•  Title: 404 Not Found – the page title returned.
+•  IP: 103.94.188.37.
+
+┌──(Persephone㉿zl0nm)-[~]
+└─$ curl -v -X OPTIONS http://103.94.188.37:35000/
+*   Trying 103.94.188.37:35000...
+* Connected to 103.94.188.37 (103.94.188.37) port 35000
+* using HTTP/1.x
+> OPTIONS / HTTP/1.1
+> Host: 103.94.188.37:35000
+> User-Agent: curl/8.15.0
+> Accept: */*
+>
+* Request completely sent off
+< HTTP/1.1 404 NOT FOUND
+< Server: gunicorn
+< Date: Mon, 08 Dec 2025 00:58:08 GMT
+< Connection: close
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 207
+<
+<!doctype html>
+<html lang=en>
+<title>404 Not Found</title>
+<h1>Not Found</h1>
+<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+* shutting down connection #0
